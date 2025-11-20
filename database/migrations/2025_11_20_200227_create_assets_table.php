@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('assets', function (Blueprint $table) {
+            $table->id();
+            $table->string('code', 50)->unique();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('location_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('supplier_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('brand')->nullable();
+            $table->string('model')->nullable();
+            $table->string('serial_number')->nullable();
+            $table->decimal('purchase_price', 12, 2)->default(0);
+            $table->date('purchase_date')->nullable();
+            $table->decimal('current_value', 12, 2)->default(0);
+            $table->enum('condition', ['Excelente', 'Bueno', 'Regular', 'Malo', 'Inoperativo'])->default('Bueno');
+            $table->enum('status', ['Disponible', 'En Uso', 'En Mantenimiento', 'De Baja'])->default('Disponible');
+            $table->text('observations')->nullable();
+            $table->string('image')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('assets');
+    }
+};
